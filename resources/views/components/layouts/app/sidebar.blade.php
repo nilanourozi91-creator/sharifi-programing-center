@@ -2,6 +2,13 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>
         @include('partials.head')
+        <style>
+            [x-cloak]{
+                display: none !important;
+            }
+        </style>
+        @filamentStyles
+        @vite('resources/css/app.css')
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
         <flux:sidebar sticky stashable class="border-r border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
@@ -15,6 +22,12 @@
                 <flux:navlist.group heading="Platform" class="grid">
                     <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>Dashboard</flux:navlist.item>
                 </flux:navlist.group>
+
+                   <flux:navlist.group heading="Managements" class="grid">
+                    <flux:navlist.item icon="users" :href="route('users.index')" :current="request()->routeIs('users.index')" wire:navigate>Manage-users</flux:navlist.item>
+                    <flux:navlist.item icon="users" :href="route('teachers.index')" :current="request()->routeIs('teachers.index')" wire:navigate>Manage-teachers</flux:navlist.item>
+                    <flux:navlist.item icon="users" :href="route('students.index')" :current="request()->routeIs('students.index')" wire:navigate>Manage-students</flux:navlist.item>
+                </flux:navlist.group> 
             </flux:navlist>
 
             <flux:spacer />
@@ -128,5 +141,7 @@
         {{ $slot }}
 
         @fluxScripts
+        @filamentScripts
+        @vite('resources/js/app.js')
     </body>
 </html>

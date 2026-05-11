@@ -1,5 +1,8 @@
 <?php
 
+use App\Livewire\Students\listtudents;
+use App\Livewire\Teacher\listteachers;
+use App\Livewire\Users\listUsers;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
@@ -17,6 +20,11 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
+});
+route::middleware(['auth'])->group(function() {
+    route::get('/manage-user',listUsers::class)->name('users.index');
+    route::get('/manage-student',listtudents::class)->name('students.index');
+    route::get('/manage-teacher',listteachers::class)->name('teachers.index');
 });
 
 require __DIR__.'/auth.php';
